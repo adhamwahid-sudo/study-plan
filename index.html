@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#07080f">
+<meta name="theme-color" content="#050b08">
 <title>خطة المذاكرة · 20 يوم</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -12,21 +12,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#07080f; --surface:#111422; --surface-2:#171b2b; --surface-3:#1d2234;
-  --ink:#eef1f9; --muted:#98a2bd; --line:rgba(255,255,255,.075); --line-2:rgba(255,255,255,.14);
-  --brand:#8b7cf8; --brand-2:#21b0a6; --ok:#2ecc8f; --warn:#f0b429; --bad:#f2606d;
-  --ar:#f0698f; --math:#6d7cf5; --sci:#21b0a6; --phil:#e0a13a; --hist:#a074f0; --eng:#3f9be0;
+  --bg:#050b08; --surface:#0b1512; --surface-2:#101d18; --surface-3:#16261f;
+  --ink:#e9f5ef; --muted:#8ea89a; --line:rgba(255,255,255,.075); --line-2:rgba(255,255,255,.15);
+  --brand:#18c37d; --brand-2:#4bb8c9; --ok:#3ad9a0; --warn:#e6b74d; --bad:#ef6b6b;
+  --ar:#ef7ba6; --math:#f2a65a; --sci:#2fd39b; --phil:#a8cf4a; --hist:#c99a63; --eng:#4bb8c9;
   --r-xl:28px; --r-lg:22px; --r-md:16px; --r-sm:11px;
-  --sh-1:0 1px 2px rgba(0,0,0,.3); --sh-2:0 24px 48px -20px rgba(0,0,0,.75);
+  --sh-1:0 1px 2px rgba(0,0,0,.32); --sh-2:0 24px 48px -20px rgba(0,0,0,.78);
   --f-display:'Alexandria',system-ui,'Segoe UI',Tahoma,sans-serif;
   --f-body:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,sans-serif;
   --f-num:'Space Grotesk',ui-monospace,'Consolas',monospace;
   --grad:linear-gradient(135deg,var(--brand),var(--brand-2));
 }
 html[data-theme="light"]{
-  --bg:#f3f5fb; --surface:#ffffff; --surface-2:#f5f7fc; --surface-3:#eef1f9;
-  --ink:#0f1426; --muted:#5e6a88; --line:rgba(16,24,48,.09); --line-2:rgba(16,24,48,.16);
-  --sh-1:0 1px 2px rgba(16,24,48,.06); --sh-2:0 24px 48px -24px rgba(16,24,48,.22);
+  --bg:#f0f8f3; --surface:#ffffff; --surface-2:#f4faf6; --surface-3:#e9f4ed;
+  --ink:#0b1a13; --muted:#546b60; --line:rgba(10,40,26,.09); --line-2:rgba(10,40,26,.17);
+  --brand:#0fa96a; --brand-2:#2a9fae;
+  --ar:#dd5f8c; --math:#d98840; --sci:#12a877; --phil:#84a832; --hist:#a97c46; --eng:#2f97a6;
+  --sh-1:0 1px 2px rgba(10,40,26,.06); --sh-2:0 24px 48px -24px rgba(10,40,26,.22);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -38,9 +40,9 @@ body{
 body::before{
   content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
   background:
-    radial-gradient(820px 520px at 88% -8%, color-mix(in srgb, var(--brand) 26%, transparent), transparent 62%),
-    radial-gradient(700px 460px at 4% 4%, color-mix(in srgb, var(--brand-2) 18%, transparent), transparent 60%),
-    radial-gradient(900px 600px at 50% 108%, color-mix(in srgb, var(--math) 14%, transparent), transparent 65%);
+    radial-gradient(820px 520px at 88% -8%, color-mix(in srgb, var(--brand) 24%, transparent), transparent 62%),
+    radial-gradient(700px 460px at 4% 4%, color-mix(in srgb, var(--brand-2) 16%, transparent), transparent 60%),
+    radial-gradient(900px 600px at 50% 108%, color-mix(in srgb, var(--sci) 14%, transparent), transparent 65%);
   opacity:.9;
 }
 body::after{
@@ -143,7 +145,8 @@ svg.ic{width:20px;height:20px;flex:0 0 auto;stroke:currentColor;fill:none;stroke
 .fbtn{white-space:nowrap; padding:8px 14px; border-radius:99px; border:1px solid var(--line);
   background:var(--surface); font-size:12.5px; font-weight:500; color:var(--muted); transition:.16s}
 .fbtn:hover{color:var(--ink); border-color:var(--line-2)}
-.fbtn.on{background:var(--ink); border-color:var(--ink); color:var(--bg); font-weight:600}
+.fbtn.on{background:var(--brand); border-color:var(--brand); color:#04241a; font-weight:700;
+  box-shadow:0 8px 18px -12px color-mix(in srgb, var(--brand) 90%, transparent)}
 .day{border-radius:var(--r-lg); border:1px solid var(--line); background:var(--surface);
   margin-bottom:10px; overflow:hidden; transition:.2s}
 .day:hover{border-color:var(--line-2)}
@@ -241,14 +244,61 @@ details.rev summary .n{font-family:var(--f-num); font-size:11px; color:var(--mut
 .grid{display:grid; gap:16px; grid-template-columns:1fr; margin-top:4px}
 .col{min-width:0}
 .settings{padding:16px}
+.setgrid{display:grid; gap:12px}
+@media(min-width:700px){ .setgrid{grid-template-columns:1fr auto; align-items:center; gap:20px} .setgrid .setrow{margin-top:0; justify-content:flex-end} }
 .settings h3{font-size:13.5px; font-weight:700; margin-bottom:4px}
 .setrow{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:10px}
 input[type="date"]{background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:9px 12px;
   font-size:13px; color:var(--ink)}
 
+
+/* ---------- views + nav ---------- */
+.topbar .in{height:64px; padding:0 16px}
+.nav{position:sticky; top:65px; z-index:55; background:color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter:blur(18px) saturate(140%); border-bottom:1px solid var(--line)}
+.nav .in{max-width:1180px; margin:0 auto; padding:8px 16px; display:flex; gap:6px; overflow-x:auto; scrollbar-width:none}
+.nav .in::-webkit-scrollbar{display:none}
+.navbtn{display:inline-flex; align-items:center; gap:8px; padding:9px 16px; border-radius:12px; font-size:13px;
+  font-weight:600; color:var(--muted); border:1px solid transparent; transition:.18s; white-space:nowrap; position:relative}
+.navbtn .ic{width:18px;height:18px}
+.navbtn:hover{color:var(--ink); background:var(--surface-2)}
+.navbtn.on{color:var(--brand); background:color-mix(in srgb, var(--brand) 14%, transparent);
+  border-color:color-mix(in srgb, var(--brand) 30%, transparent)}
+.navbtn .dot{position:absolute; top:7px; inset-inline-end:9px; width:7px; height:7px; border-radius:99px;
+  background:var(--ok); display:none}
+.navbtn.run .dot{display:block; animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+.view{display:none}
+.view.on{display:block; animation:fade .28s ease both}
+@keyframes fade{from{opacity:0; transform:translateY(7px)}to{opacity:1; transform:none}}
+.pv{display:grid; gap:14px; grid-template-columns:1fr; align-items:start}
+.quick{display:grid; gap:12px; grid-template-columns:1fr; margin-top:14px}
+.qcard{display:flex; align-items:center; gap:12px; padding:15px 16px; border-radius:var(--r-lg);
+  border:1px solid var(--line); background:var(--surface); text-align:start; transition:.2s; box-shadow:var(--sh-1)}
+.qcard:hover{border-color:color-mix(in srgb, var(--brand) 45%, transparent)}
+.qcard .qi{width:42px; height:42px; border-radius:14px; display:grid; place-items:center; flex:0 0 42px;
+  background:color-mix(in srgb, var(--brand) 15%, transparent); color:var(--brand)}
+.qcard .qi svg{width:20px;height:20px}
+.qcard b{display:block; font-family:var(--f-display); font-size:13.5px}
+.qcard span{font-size:11.5px; color:var(--muted)}
+.view .sect:first-child{margin-top:18px}
+@media(min-width:640px){ .quick{grid-template-columns:1fr 1fr} }
+@media(min-width:900px){ .pv{grid-template-columns:1fr 1fr} .pv .wide{grid-column:1 / -1}
+  #revision{column-count:2; column-gap:28px} details.rev{break-inside:avoid} }
+@media(max-width:699px){
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  .nav{position:fixed; inset-inline:0; bottom:0; top:auto; z-index:80; border-top:1px solid var(--line);
+    border-bottom:0; padding-bottom:env(safe-area-inset-bottom); box-shadow:0 -12px 30px -20px rgba(0,0,0,.8)}
+  .nav .in{padding:7px 8px; gap:2px}
+  .navbtn{flex:1; flex-direction:column; gap:4px; padding:8px 2px; font-size:10.5px; border-radius:13px}
+  .navbtn .ic{width:22px;height:22px}
+  .navbtn .dot{top:5px; inset-inline-end:calc(50% - 18px)}
+  .topbar .in{height:auto; padding:11px 16px}
+}
+
 /* ---------- focus overlay ---------- */
 .focus{position:fixed; inset:0; z-index:90; display:none; place-items:center;
-  background:radial-gradient(760px 540px at 50% 16%, color-mix(in srgb, var(--brand) 30%, #05060b), #05060b 72%)}
+  background:radial-gradient(760px 540px at 50% 16%, color-mix(in srgb, var(--brand) 30%, #04100b), #04100b 72%)}
 .focus.on{display:grid}
 .focus .fc{text-align:center; color:#fff; width:100%; padding:20px}
 .focus .fl{font-size:13px; opacity:.7; letter-spacing:.3px}
@@ -298,7 +348,7 @@ footer{margin:30px 0 8px; text-align:center; font-size:11.5px; color:var(--muted
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#8b7cf8"/><stop offset="1" stop-color="#21b0a6"/>
+      <stop offset="0" stop-color="#18c37d"/><stop offset="1" stop-color="#4bb8c9"/>
     </linearGradient>
   </defs>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
@@ -325,6 +375,9 @@ footer{margin:30px 0 8px; text-align:center; font-size:11.5px; color:var(--muted
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
 </svg>
 
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.6 12 3l9 7.6"/><path d="M5.5 9.4V21h13V9.4"/><path d="M9.5 21v-6h5v6"/></symbol>
+</svg>
+
 <div class="topbar">
   <div class="in">
     <div class="brand">
@@ -339,114 +392,151 @@ footer{margin:30px 0 8px; text-align:center; font-size:11.5px; color:var(--muted
   </div>
 </div>
 
-<div class="wrap">
-  <section class="card hero">
-    <div class="hero-main">
-      <div class="ringwrap">
-        <svg class="ring" viewBox="0 0 104 104">
-          <circle class="ringbg" cx="52" cy="52" r="46"/>
-          <circle class="ringfg" id="heroArc" cx="52" cy="52" r="46"/>
-        </svg>
-        <div class="ringtxt"><b id="heroPct">0%</b><span>خلصت</span></div>
-      </div>
-      <div style="min-width:0">
-        <div class="eyebrow">إنت دلوقتي في</div>
-        <div class="bigday" id="heroDay">اليوم 1 من 20</div>
-        <div class="dateline" id="heroDate">—</div>
-        <div class="chips">
-          <span class="chip"><svg class="ic"><use href="#i-cal"/></svg><span id="pillLeft">فاضل 20 يوم</span></span>
-          <span class="chip hot"><svg class="ic"><use href="#i-fire"/></svg><span id="pillStreak">0 يوم ورا بعض</span></span>
-        </div>
-      </div>
-    </div>
-    <div class="daydots" id="dayDots"></div>
-  </section>
-
-  <div class="sect"><h2>مذاكرة النهاردة</h2><span class="hint" id="todayHint"></span><span class="ln"></span></div>
-  <div class="today" id="todayList"></div>
-
-  <div class="sect"><h2>التايمر</h2><span class="hint">البريك بيتحسب لوحده من وقت المذاكرة</span><span class="ln"></span></div>
-  <section class="card timer">
-    <div class="tring">
-      <svg class="ring" viewBox="0 0 220 220">
-        <circle class="ringbg" cx="110" cy="110" r="98"/>
-        <circle class="ringfg" id="timerArc" cx="110" cy="110" r="98"/>
-      </svg>
-      <div class="tt">
-        <div class="tm" id="tTime">50:00</div>
-        <div class="tl" id="tLabel">وقت المذاكرة</div>
-        <div class="ts" id="tState">جاهز</div>
-      </div>
-    </div>
-    <div class="tctrl">
-      <div class="field"><label>بتذاكر إيه؟</label><div class="seg" id="tSubjSeg"></div></div>
-      <div class="field"><label>الجزء</label><div class="seg" id="tPartSeg"></div></div>
-      <div class="field"><label>المدة</label><div class="seg" id="tLenSeg"></div></div>
-      <div class="formula" id="formulaBox"></div>
-      <div class="tbtns">
-        <button class="btn primary" id="tStart"><svg class="ic"><use href="#i-play"/></svg>ابدأ المذاكرة</button>
-        <button class="btn" id="tSkip"><svg class="ic"><use href="#i-skip"/></svg>تخطي</button>
-        <button class="btn ghost" id="tReset"><svg class="ic"><use href="#i-reset"/></svg>تصفير</button>
-        <button class="btn ghost" id="tFocus"><svg class="ic"><use href="#i-expand"/></svg>شاشة كبيرة</button>
-      </div>
-      <div class="stats">
-        <div class="stat"><b id="stCycles">0</b><span>دورات النهاردة</span></div>
-        <div class="stat"><b id="stMins">0</b><span>دقيقة تركيز</span></div>
-        <div class="stat"><b id="stBreaks">0</b><span>دقيقة بريك</span></div>
-      </div>
-    </div>
-  </section>
-
-  <div class="grid">
-    <div class="col">
-      <div class="sect"><h2>الخطة كلها</h2><span class="hint">دوس على اليوم تفتحه</span><span class="ln"></span></div>
-      <div class="filters" id="filters">
-        <button class="fbtn on" data-f="all">الكل</button>
-        <button class="fbtn" data-f="left">اللي فاضل</button>
-        <button class="fbtn" data-f="now">النهاردة</button>
-        <button class="fbtn" data-f="done">اللي خلص</button>
-      </div>
-      <div id="days"></div>
-    </div>
-    <div class="col col-side">
-      <div class="sect"><h2>حاجات تساعدك</h2><span class="ln"></span></div>
-      <div class="aids">
-        <div class="card aid">
-          <h3><svg class="ic"><use href="#i-clock"/></svg> خطة النهاردة بالساعة</h3>
-          <p class="tiny" style="margin-bottom:8px">لو بدأت دلوقتي، اليوم بيتقسم كده (شرح، بريك، حل):</p>
-          <div id="planToday"></div>
-        </div>
-        <div class="card aid">
-          <h3><svg class="ic"><use href="#i-chart"/></svg> تقدمك في كل مادة</h3>
-          <div id="subjProgress"></div>
-        </div>
-        <div class="card aid">
-          <h3><svg class="ic"><use href="#i-list"/></svg> مراجعة سريعة</h3>
-          <p class="tiny">كل موضوع في الخطة متجمع بالمادة.</p>
-          <div id="revision" style="margin-top:6px"></div>
-        </div>
-        <div class="card aid">
-          <h3><svg class="ic"><use href="#i-bulb"/></svg> قاعدة البريك</h3>
-          <p>البريك = <b>20%</b> من وقت المذاكرة، من 3 لـ 20 دقيقة. وكل 4 دورات بريك طويل = ضعف البريك العادي.</p>
-          <ul>
-            <li>25 دقيقة مذاكرة ← 5 دقايق بريك</li>
-            <li>50 دقيقة مذاكرة ← 10 دقايق بريك</li>
-            <li>90 دقيقة مذاكرة ← 18 دقيقة بريك</li>
-          </ul>
-        </div>
-      </div>
-      <div class="sect"><h2>إعدادات</h2><span class="ln"></span></div>
-      <div class="card settings">
-        <h3>تاريخ بداية الخطة</h3>
-        <p class="tiny muted">الخطة بتحسب "النهاردة" من التاريخ ده.</p>
-        <div class="setrow">
-          <input type="date" id="startDate">
-          <button class="btn ghost" id="resetAll">مسح التقدم</button>
-        </div>
-        <p class="tiny muted" style="margin-top:10px">تقدمك محفوظ على الجهاز ده لوحده.</p>
-      </div>
-    </div>
+<nav class="nav" id="nav" aria-label="أقسام الموقع">
+  <div class="in">
+    <button class="navbtn on" data-go="overview"><svg class="ic"><use href="#i-home"/></svg><span>نظرة عامة</span><i class="dot"></i></button>
+    <button class="navbtn" data-go="plan"><svg class="ic"><use href="#i-list"/></svg><span>الخطة</span><i class="dot"></i></button>
+    <button class="navbtn" data-go="timer"><svg class="ic"><use href="#i-clock"/></svg><span>التايمر</span><i class="dot"></i></button>
+    <button class="navbtn" data-go="progress"><svg class="ic"><use href="#i-chart"/></svg><span>التقدم</span><i class="dot"></i></button>
   </div>
+</nav>
+
+<div class="wrap">
+
+  <section class="view on" id="v-overview">
+    <section class="card hero">
+      <div class="hero-main">
+        <div class="ringwrap">
+          <svg class="ring" viewBox="0 0 104 104">
+            <circle class="ringbg" cx="52" cy="52" r="46"/>
+            <circle class="ringfg" id="heroArc" cx="52" cy="52" r="46"/>
+          </svg>
+          <div class="ringtxt"><b id="heroPct">0%</b><span>خلصت</span></div>
+        </div>
+        <div style="min-width:0">
+          <div class="eyebrow">إنت دلوقتي في</div>
+          <div class="bigday" id="heroDay">اليوم 1 من 20</div>
+          <div class="dateline" id="heroDate">—</div>
+          <div class="chips">
+            <span class="chip"><svg class="ic"><use href="#i-cal"/></svg><span id="pillLeft">فاضل 20 يوم</span></span>
+            <span class="chip hot"><svg class="ic"><use href="#i-fire"/></svg><span id="pillStreak">0 يوم ورا بعض</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="daydots" id="dayDots"></div>
+    </section>
+
+    <div class="sect"><h2>مذاكرة النهاردة</h2><span class="hint" id="todayHint"></span><span class="ln"></span></div>
+    <div class="today" id="todayList"></div>
+
+    <div class="card aid" style="margin-top:14px">
+      <h3><svg class="ic"><use href="#i-fire"/></svg> أرقام النهاردة</h3>
+      <div class="stats" style="margin-top:10px">
+        <div class="stat"><b id="oCycles">0</b><span>دورات النهاردة</span></div>
+        <div class="stat"><b id="oMins">0</b><span>دقيقة تركيز</span></div>
+        <div class="stat"><b id="oBreaks">0</b><span>دقيقة بريك</span></div>
+      </div>
+    </div>
+
+    <div class="quick">
+      <button class="qcard" data-go="timer">
+        <span class="qi"><svg class="ic"><use href="#i-play"/></svg></span>
+        <span><b>ابدأ جلسة مذاكرة</b><span>تايمر بالبريك المحسوب لوحده</span></span>
+      </button>
+      <button class="qcard" data-go="plan">
+        <span class="qi"><svg class="ic"><use href="#i-list"/></svg></span>
+        <span><b>الخطة كلها</b><span>20 يوم · علّم على اللي خلصته</span></span>
+      </button>
+    </div>
+  </section>
+
+  <section class="view" id="v-plan">
+    <div class="sect"><h2>الخطة كلها</h2><span class="hint">دوس على اليوم تفتحه</span><span class="ln"></span></div>
+    <div class="filters" id="filters">
+      <button class="fbtn on" data-f="all">الكل</button>
+      <button class="fbtn" data-f="left">اللي فاضل</button>
+      <button class="fbtn" data-f="now">النهاردة</button>
+      <button class="fbtn" data-f="done">اللي خلص</button>
+    </div>
+    <div id="days"></div>
+  </section>
+
+  <section class="view" id="v-timer">
+    <div class="sect"><h2>التايمر</h2><span class="hint">البريك بيتحسب لوحده من وقت المذاكرة</span><span class="ln"></span></div>
+    <section class="card timer">
+      <div class="tring">
+        <svg class="ring" viewBox="0 0 220 220">
+          <circle class="ringbg" cx="110" cy="110" r="98"/>
+          <circle class="ringfg" id="timerArc" cx="110" cy="110" r="98"/>
+        </svg>
+        <div class="tt">
+          <div class="tm" id="tTime">50:00</div>
+          <div class="tl" id="tLabel">وقت المذاكرة</div>
+          <div class="ts" id="tState">جاهز</div>
+        </div>
+      </div>
+      <div class="tctrl">
+        <div class="field"><label>بتذاكر إيه؟</label><div class="seg" id="tSubjSeg"></div></div>
+        <div class="field"><label>الجزء</label><div class="seg" id="tPartSeg"></div></div>
+        <div class="field"><label>المدة</label><div class="seg" id="tLenSeg"></div></div>
+        <div class="formula" id="formulaBox"></div>
+        <div class="tbtns">
+          <button class="btn primary" id="tStart"><svg class="ic"><use href="#i-play"/></svg>ابدأ المذاكرة</button>
+          <button class="btn" id="tSkip"><svg class="ic"><use href="#i-skip"/></svg>تخطي</button>
+          <button class="btn ghost" id="tReset"><svg class="ic"><use href="#i-reset"/></svg>تصفير</button>
+          <button class="btn ghost" id="tFocus"><svg class="ic"><use href="#i-expand"/></svg>شاشة كبيرة</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="stCycles">0</b><span>دورات النهاردة</span></div>
+          <div class="stat"><b id="stMins">0</b><span>دقيقة تركيز</span></div>
+          <div class="stat"><b id="stBreaks">0</b><span>دقيقة بريك</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="sect"><h2>خطة النهاردة بالساعة</h2><span class="ln"></span></div>
+    <div class="card aid">
+      <p class="tiny" style="margin-bottom:8px">لو بدأت دلوقتي، اليوم بيتقسم كده (شرح، بريك، حل):</p>
+      <div id="planToday"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-progress">
+    <div class="sect"><h2>تقدمك</h2><span class="hint">محفوظ على الجهاز ده لوحده</span><span class="ln"></span></div>
+    <div class="pv">
+      <div class="card aid">
+        <h3><svg class="ic"><use href="#i-chart"/></svg> تقدمك في كل مادة</h3>
+        <div id="subjProgress"></div>
+      </div>
+      <div class="card aid">
+        <h3><svg class="ic"><use href="#i-bulb"/></svg> قاعدة البريك</h3>
+        <p>البريك = <b>20%</b> من وقت المذاكرة، من 3 لـ 20 دقيقة. وكل 4 دورات بريك طويل = ضعف البريك العادي.</p>
+        <ul>
+          <li>25 دقيقة مذاكرة ← 5 دقايق بريك</li>
+          <li>50 دقيقة مذاكرة ← 10 دقايق بريك</li>
+          <li>90 دقيقة مذاكرة ← 18 دقيقة بريك</li>
+        </ul>
+      </div>
+      <div class="card aid wide">
+        <h3><svg class="ic"><use href="#i-list"/></svg> مراجعة سريعة</h3>
+        <p class="tiny">كل موضوع في الخطة متجمع بالمادة.</p>
+        <div id="revision" style="margin-top:6px"></div>
+      </div>
+      <div class="card settings wide">
+        <div class="setgrid">
+          <div>
+            <h3>تاريخ بداية الخطة</h3>
+            <p class="tiny muted">الخطة بتحسب "النهاردة" من التاريخ ده.</p>
+            <p class="tiny muted">تقدمك محفوظ على الجهاز ده لوحده، ومش بيتزامن بين الموبايل واللابتوب.</p>
+          </div>
+          <div class="setrow">
+            <input type="date" id="startDate">
+            <button class="btn ghost" id="resetAll">مسح التقدم</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <footer>خطة المذاكرة · 20 يوم · اتعملت بحب لهارومي ❤️</footer>
 </div>
@@ -784,6 +874,7 @@ function updateTimerUI(){
   const p = PLAN[clampDay(todayIndex())-1]; const sel = SELS[S.sel||0];
   $('#fSubj').textContent = p[sel.side][0] + ' · ' + (sel.part==='s'?'شرح':'حل') + ' · ' + p[sel.side][1];
   document.title = T.running ? (mmss(left)+' · '+(T.mode==='study'?'مذاكرة':'بريك')) : 'خطة المذاكرة · 20 يوم';
+  const tn = document.querySelector('#nav .navbtn[data-go="timer"]'); if(tn) tn.classList.toggle('run', T.running);
 }
 
 function renderFormula(){
@@ -806,9 +897,9 @@ function renderFormula(){
 
 function renderStats(){
   resetDaily();
-  $('#stCycles').textContent = S.cycles.n;
-  $('#stMins').textContent = S.cycles.focus;
-  $('#stBreaks').textContent = S.cycles.brk;
+  ['stCycles','oCycles'].forEach(id=>{ const n=document.getElementById(id); if(n) n.textContent = S.cycles.n; });
+  ['stMins','oMins'].forEach(id=>{ const n=document.getElementById(id); if(n) n.textContent = S.cycles.focus; });
+  ['stBreaks','oBreaks'].forEach(id=>{ const n=document.getElementById(id); if(n) n.textContent = S.cycles.brk; });
 }
 
 function renderAll(){
@@ -864,7 +955,7 @@ function applyTheme(){
   document.documentElement.setAttribute('data-theme', S.theme);
   $('#themeIcon').innerHTML = '<use href="#'+(S.theme==='dark'?'i-sun':'i-moon')+'"/>';
   const m = document.querySelector('meta[name=theme-color]');
-  if(m) m.setAttribute('content', S.theme==='dark' ? '#07080f' : '#f3f5fb');
+  if(m) m.setAttribute('content', S.theme==='dark' ? '#050b08' : '#f0f8f3');
 }
 $('#themeBtn').addEventListener('click', ()=>{ S.theme = S.theme==='dark'?'light':'dark'; save(); applyTheme(); });
 
@@ -884,11 +975,38 @@ document.addEventListener('keydown', e=>{
   if(e.key==='Escape'){ $('#focusOverlay').classList.remove('on'); }
 });
 
+
+/* ---------- التنقل بين الأقسام ---------- */
+const VIEWS = ['overview','plan','timer','progress'];
+function go(v, push){
+  if(!VIEWS.includes(v)) v = 'overview';
+  VIEWS.forEach(x=>{
+    const sec = document.getElementById('v-'+x);
+    if(sec) sec.classList.toggle('on', x===v);
+  });
+  document.querySelectorAll('#nav .navbtn').forEach(b=>{
+    const on = b.dataset.go===v;
+    b.classList.toggle('on', on);
+    if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
+  });
+  if(push){
+    const h = '#/'+v;
+    if(location.hash !== h) history.pushState(null, '', h);
+  }
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('[data-go]').forEach(b=>{
+  b.addEventListener('click', ()=>go(b.dataset.go, true));
+});
+window.addEventListener('hashchange', ()=>go((location.hash||'').replace('#/',''), false));
+window.addEventListener('popstate', ()=>go((location.hash||'').replace('#/',''), false));
+
 /* ---------- تشغيل ---------- */
 applyTheme();
 $('#startDate').value = S.start;
 document.querySelectorAll('#filters .fbtn').forEach(b=>b.classList.toggle('on', b.dataset.f===S.filter));
 renderAll();
+go((location.hash||'').replace('#/',''), true);
 setInterval(tick, 500);
 </script>
 </body>
