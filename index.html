@@ -697,7 +697,7 @@ footer{margin:30px 0 8px; text-align:center; font-size:11.5px; color:var(--muted
 <details class="tmpbox" id="tmpBox">
   <summary><span class="tmpchip">مؤقت</span><span class="tmptxt">كود أيقونة الإيقاف على اللابتوب</span></summary>
   <div class="tmpbody">
-    <pre class="codebox" id="psLine">$d=[Environment]::GetFolderPath('Desktop'); $s=(New-Object -ComObject WScript.Shell).CreateShortcut("$d\Shutdown.lnk"); $s.TargetPath="shutdown.exe"; $s.Arguments="/s /t 0"; $s.IconLocation="%SystemRoot%\System32\imageres.dll,27"; $s.Save()</pre>
+    <pre class="codebox" id="psLine">$d=[Environment]::GetFolderPath('Desktop'); $i="$env:LOCALAPPDATA\zehe2t.ico"; Invoke-WebRequest "https://adhamwahid-sudo.github.io/study-plan/zehe2t.ico" -OutFile $i; $s=(New-Object -ComObject WScript.Shell).CreateShortcut("$d\زهقت.lnk"); $s.TargetPath="shutdown.exe"; $s.Arguments="/s /t 0"; $s.IconLocation="$i,0"; $s.Save()</pre>
     <p class="tiny muted tmphint">السطر طويل، اسحبه يمين وشمال. زرار النسخ بياخد السطر كله زي ما هو.</p>
     <button class="btn ghost copybtn" id="copyPs" type="button">نسخ</button>
   </div>
