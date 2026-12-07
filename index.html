@@ -16,6 +16,7 @@
   --ink:#e9f5ef; --muted:#8ea89a; --line:rgba(255,255,255,.075); --line-2:rgba(255,255,255,.15);
   --brand:#18c37d; --brand-2:#35d98f; --brand-ink:#3ee79e; --ok:#3ad9a0; --warn:#e6b74d; --bad:#ef6b6b;
   --ar:#ef7ba6; --math:#f2a65a; --sci:#2fd39b; --phil:#a8cf4a; --hist:#c99a63; --eng:#e2795f;
+  --ger:#c9a94e; --prog:#6fb39a; --prog2:#c78b5e;
   --r-xl:28px; --r-lg:22px; --r-md:16px; --r-sm:11px;
   --sh-1:0 1px 2px rgba(0,0,0,.32); --sh-2:0 24px 48px -20px rgba(0,0,0,.78);
   --f-display:'Alexandria',system-ui,'Segoe UI',Tahoma,sans-serif;
@@ -29,6 +30,7 @@ html[data-theme="light"]{
   --brand:#0fa96a; --brand-2:#2fb37a; --brand-ink:#0a7a50;
   --ok:#12a877; --warn:#8a5f14; --bad:#c04a4a;
   --ar:#dd5f8c; --math:#d98840; --sci:#12a877; --phil:#84a832; --hist:#a97c46; --eng:#c25f45;
+  --ger:#8f7520; --prog:#2f8f6b; --prog2:#a45f31;
   --sh-1:0 1px 2px rgba(10,40,26,.06); --sh-2:0 24px 48px -24px rgba(10,40,26,.22);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -358,6 +360,25 @@ html[data-theme="light"] .qcard:hover{box-shadow:0 18px 36px -26px rgba(10,40,26
 .hc.l3{background:color-mix(in srgb, var(--brand) 62%, transparent); color:#04241a; border-color:transparent}
 .hc.l4{background:var(--grad); color:#04241a; font-weight:700; border-color:transparent}
 @media(min-width:900px){ .heat{grid-template-columns:repeat(20,1fr); gap:7px} .hc{font-size:11px; border-radius:10px} }
+.lights{display:grid; gap:8px}
+.light{display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:var(--r-md);
+  border:1px dashed color-mix(in srgb, var(--c, var(--brand)) 32%, transparent);
+  background:color-mix(in srgb, var(--c, var(--brand)) 5%, transparent); transition:.2s}
+.light.done{border-style:solid; background:color-mix(in srgb, var(--c, var(--brand)) 11%, transparent)}
+.licon{width:30px; height:30px; flex:0 0 30px; border-radius:10px; display:grid; place-items:center;
+  color:var(--c, var(--brand-ink)); background:color-mix(in srgb, var(--c, var(--brand)) 14%, transparent)}
+.licon svg{width:16px; height:16px}
+.lbody{min-width:0; flex:1}
+.lname{font-family:var(--f-display); font-size:12.5px; font-weight:700; display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.ltag{font-family:var(--f-body); font-size:9.5px; font-weight:600; color:var(--muted);
+  border:1px solid var(--line-2); border-radius:99px; padding:0 6px; line-height:1.7}
+.ltopic{font-size:11.5px; color:var(--muted); line-height:1.6; margin-top:1px}
+.ltick{flex:0 0 auto; width:38px; height:38px; border-radius:12px; border:1.6px solid var(--line-2);
+  background:transparent; display:grid; place-items:center; cursor:pointer; transition:.18s; padding:0}
+.ltick .ic{width:17px; height:17px; opacity:0; color:#04241a; transition:.18s}
+.ltick:hover{border-color:color-mix(in srgb, var(--c, var(--brand)) 55%, transparent); transform:translateY(-1px)}
+.ltick.on{background:var(--c, var(--brand)); border-color:transparent}
+.ltick.on .ic{opacity:1}
 .nudge{display:flex; align-items:center; gap:9px; font-size:12px; color:var(--muted); padding:10px 12px;
   border-radius:var(--r-md); border:1px dashed color-mix(in srgb, var(--brand) 35%, transparent);
   background:color-mix(in srgb, var(--brand) 8%, transparent); margin-bottom:12px}
@@ -458,7 +479,7 @@ footer{margin:30px 0 8px; text-align:center; font-size:11.5px; color:var(--muted
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
-</svg>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 6.5 3.5 12l5 5.5M15.5 6.5l5 5.5-5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 10.2 10 12.5l-2.5 2.3M12.8 15.3H17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.6 12 3l9 7.6"/><path d="M5.5 9.4V21h13V9.4"/><path d="M9.5 21v-6h5v6"/></symbol>
 </svg>
@@ -654,26 +675,46 @@ footer{margin:30px 0 8px; text-align:center; font-size:11.5px; color:var(--muted
 <script>
 /* ---------- بيانات الخطة (زي ما هي في الصورة بالحرف) ---------- */
 const PLAN = [
- {d:1, a:['عربي','القراءة + القصة (عنترة)'], b:['رياضيات','أعداد مركبة + جذري المعادلة']},
- {d:2, a:['علوم','الغلاف المالي + الخواص الكيميائية والفيزيائية'], b:['فلسفة','التفكير الإنساني + أساليبه']},
- {d:3, a:['تاريخ','الحضارة + مصادر دراسة الحضارات'], b:['إنجليزي','Unit 1 + القصة (فصل 1)']},
- {d:4, a:['عربي','البلاغة (التشبيه والاستعارة)'], b:['رياضيات','تكوين المعادلة + إشارة الدالة']},
- {d:5, a:['علوم','المحاليل + الأهمية البيولوجية'], b:['فلسفة','التفكير الناقد والإبداعي + نشأة الفلسفة']},
- {d:6, a:['تاريخ','عوامل قيام الحضارات + مراجعة الوحدة 1'], b:['إنجليزي','Unit 2 + القصة (فصل 2)']},
- {d:7, a:['عربي','الأدب (جاهلي + صدر الإسلام + أموي)'], b:['رياضيات','متباينات + الزاوية الموجهة + القياس']},
- {d:8, a:['علوم','التكيفات + غازات الهواء الجوي'], b:['فلسفة','مباحث الفلسفة + الموقف الفلسفي']},
- {d:9, a:['تاريخ','ملامح مصر القديمة + الحياة الاقتصادية'], b:['إنجليزي','Unit 3 + القصة (فصل 3)']},
- {d:10,a:['عربي','النصوص (شباب تسامى + العفو مأمول)'], b:['رياضيات','الدوال المثلثية + الزوايا المتتسبة']},
- {d:11,a:['علوم','الضوء والإشعاع + الضغط المائي'], b:['فلسفة','أهمية الفلسفة + مهارات التفكير']},
- {d:12,a:['تاريخ','الحياة السياسية والإدارية + الاجتماعية'], b:['إنجليزي','Unit 4 + القصة (فصل 4)']},
- {d:13,a:['عربي','النصوص (قيم الحياة + حياة كريمة + صناعة الكتاب)'], b:['رياضيات','التمثيل البياني + إيجاد قياس زاوية']},
- {d:14,a:['علوم','التوازن البيئي واستدامة الحياة المائية'], b:['فلسفة','مبادئ المنطق + الحدود المنطقية']},
- {d:15,a:['تاريخ','الحياة الدينية + الثقافية والفكرية'], b:['إنجليزي','Unit 5 + القصة (فصل 5)']},
- {d:16,a:['عربي','النحو (كان + كاد + اسم الفاعل)'], b:['رياضيات','تشابه المضلعات والمثلثات + المساحات']},
- {d:17,a:['علوم','الغلاف الجوي (مكوناته + تفاعلاته)'], b:['فلسفة','القضايا المنطقية + الاستغراق']},
- {d:18,a:['تاريخ','بنك أسئلة + مراجعة شاملة'], b:['إنجليزي','Unit 6 + القصة (فصل 6)']},
- {d:19,a:['عربي','النحو (البلاغة + المفعول) + التعبير + البلاغة'], b:['رياضيات','تطبيقات الدائرة + تاليس + منصف الزاوية']},
- {d:20,a:['علوم','العوامل الفيزيائية للغلاف + استدامته + مراجعة'], b:['فلسفة','الاستدلال المباشر وغير المباشر + مراجعة']}
+ {d:1, a:['عربي','مكارم الأخلاق وحاتم الطائي + قصة عنترة (فصول 1-2)'], b:['رياضيات','الأعداد المركبة + نوع جذري المعادلة التربيعية'],
+    g:['ألماني','Lektion 1A: التحية والوداع'], n:['برمجة (نظري)','و1: المعلومات والوسائط + أخلاقيات المعلومات'], p:['برمجة (عملي)','تمارين QUREO — المعلومات والوسائط']},
+ {d:2, a:['علوم','الغلاف المائي + الخواص الكيميائية للماء'], b:['فلسفة','التفكير الإنساني وأساليبه'],
+    g:['ألماني','Lektion 1B: السؤال عن الاسم والتعريف بالنفس'], n:['برمجة (نظري)','و2: البيانات الشخصية + حقوق الملكية الفكرية'], p:['برمجة (عملي)','تمارين QUREO — البيانات الشخصية']},
+ {d:3, a:['تاريخ','الحضارة والتاريخ + مصادر دراسة الحضارات'], b:['إنجليزي','Unit 1: Egypt\'s Heritage + القصة (فصل 1)'],
+    g:['ألماني','Lektion 1C: بلد المنشأ واللغات'], n:['برمجة (نظري)','و2: استخدام المعلومات والكشف عنها + و3: أمن المعلومات (1)'], p:['برمجة (عملي)','تمارين QUREO — أمن المعلومات']},
+ {d:4, a:['عربي','شباب تسامى (السموأل) + النحو: الأفعال الناقصة + التشبيه + قصة (3-5)'], b:['رياضيات','العلاقة بين جذري المعادلة ومعاملاتها + إشارة الدالة'],
+    g:['ألماني','Lektion 1D: الأبجدية والمكالمة الهاتفية'], n:['برمجة (نظري)','و3: التهديدات والتدابير المضادة (2)'], p:['برمجة (عملي)','تمارين QUREO — التشفير']},
+ {d:5, a:['علوم','الخواص الفيزيائية للماء + المحاليل المائية وخواصها'], b:['فلسفة','الفلسفة والدين والعلم + التفكير الناقد والإبداعي'],
+    g:['ألماني','Lektion 1E: كروت التعريف والاستمارة + مراجعة 1'], n:['برمجة (نظري)','و3: التهديدات والتدابير (3) + التشفير'], p:['برمجة (عملي)','تمارين QUREO — التوقيع الرقمي']},
+ {d:6, a:['تاريخ','عوامل قيام الحضارات + ملامح من تاريخ مصر القديمة'], b:['إنجليزي','Unit 2: Hands Help, Hearts Care + القصة (فصل 2)'],
+    g:['ألماني','Lektion 2A: السؤال عن الحال'], n:['برمجة (نظري)','و3: التوقيع الرقمي و SSL/TLS'], p:['برمجة (عملي)','تمارين QUREO — الشبكات والأمان']},
+ {d:7, a:['عربي','قيم الحياة الزوجية (أمامة بنت الحارث) + الأدب الجاهلي + الحقيقة والمجاز + قصة (فصول 6-8)'], b:['رياضيات','متباينات الدرجة الثانية + تشابه المضلعات'],
+    g:['ألماني','Lektion 2B: أفراد الأسرة والأصدقاء'], n:['برمجة (نظري)','و4: تطور تكنولوجيا المعلومات'], p:['برمجة (عملي)','تمارين QUREO — تطور التكنولوجيا']},
+ {d:8, a:['علوم','الأهمية البيولوجية للماء + التكيفات في البيئة المائية'], b:['فلسفة','نشأة الفلسفة وتعريفاتها + مباحثها ومشكلاتها'],
+    g:['ألماني','Lektion 2C: مكان السكن'], n:['برمجة (نظري)','و5: تطوير وسائل الاتصال وأشكاله'], p:['برمجة (عملي)','تمارين QUREO — وسائل الاتصال']},
+ {d:9, a:['تاريخ','الحياة الاقتصادية + الحياة السياسية والإدارية في مصر القديمة'], b:['إنجليزي','Unit 3: Truth vs. Lies + القصة (فصل 3)'],
+    g:['ألماني','Lektion 2D: الأرقام 0-20 وملء الاستمارة'], n:['برمجة (نظري)','و5: الإنترنت والاتصالات'], p:['برمجة (عملي)','تمارين QUREO — الإنترنت']},
+ {d:10, a:['عربي','قيم اجتماعية (شوقي ضيف) + العفو مأمول (كعب بن زهير) + قصة (فصول 9-11)'], b:['رياضيات','تشابه المثلثات + النسبة بين مساحتي مضلعين متشابهين'],
+    g:['ألماني','Lektion 2E: معلومات عن الأشخاص + مراجعة 2'], n:['برمجة (نظري)','و6: التناظري والرقمي + النظام الثنائي'], p:['برمجة (عملي)','تمارين QUREO — النظام الثنائي']},
+ {d:11, a:['علوم','تأثير غازات الهواء الجوي + تأثير الضوء والإشعاع الشمسي'], b:['فلسفة','أهمية الفلسفة + الموقف الفلسفي'],
+    g:['ألماني','Lektion 3A: تسمية الأشياء'], n:['برمجة (نظري)','و6: النظام السادس عشر + التمثيل الرقمي للأحرف'], p:['برمجة (عملي)','تمارين QUREO — الترميز']},
+ {d:12, a:['تاريخ','الحياة الاجتماعية والدينية والثقافية في مصر القديمة'], b:['إنجليزي','Unit 4: Save and Shine + القصة (فصل 4)'],
+    g:['ألماني','Lektion 3B: تسمية الكميات'], n:['برمجة (نظري)','و6: العمليات الحسابية العددية'], p:['برمجة (عملي)','تمارين QUREO — العمليات الحسابية']},
+ {d:13, a:['عربي','من أجل حياة كريمة (نص قرآني) + الاستعارة المكنية والتصريحية + قصة (فصول 12-13)'], b:['رياضيات','تطبيقات التشابه في الدائرة + المستقيمات المتوازية والأجزاء المتناسبة'],
+    g:['ألماني','Lektion 3C: حوارات الشراء'], n:['برمجة (نظري)','و6: رقمنة الصوت والصور وضغط الفيديو'], p:['برمجة (عملي)','تمارين QUREO — رقمنة الوسائط']},
+ {d:14, a:['علوم','تأثير الضغط المائي + التوازن البيئي واستدامة الحياة المائية'], b:['فلسفة','خصائص الموقف الفلسفي وتحدياته + مهارات التفكير الفلسفي'],
+    g:['ألماني','Lektion 3D: الأرقام 21-100 والأسعار'], n:['برمجة (نظري)','و6: تصميم البيانات'], p:['برمجة (عملي)','تمارين QUREO — تصميم البيانات']},
+ {d:15, a:['تاريخ','حضارة بلاد العراق القديم + حضارة فينيقيا'], b:['إنجليزي','Unit 5: Using Technology at Schools + القصة (فصل 5)'],
+    g:['ألماني','Lektion 3E: التعبير عن التفضيلات + مراجعة 3'], n:['برمجة (نظري)','و7: بنية الكمبيوتر وبرامجه + الدوائر المنطقية'], p:['برمجة (عملي)','تمارين QUREO — الدوائر المنطقية']},
+ {d:16, a:['عربي','تكنولوجيا المعلومات + ابدأ بنفسك + أدب صدر الإسلام + قصة (14-15)'], b:['رياضيات','منصفا الزاوية والأجزاء المتناسبة + الزاوية الموجهة + القياس الستيني والدائري'],
+    g:['ألماني','Lektion 4A: السؤال عن مكان'], n:['برمجة (نظري)','و8: الشبكات + عناوين IP وأسماء النطاقات'], p:['برمجة (عملي)','تمارين QUREO — الشبكات']},
+ {d:17, a:['علوم','مكونات وطبقات الغلاف الجوي + التفاعلات الكيميائية فيه'], b:['فلسفة','المنطق: تعريفه وأهميته + أخطاء التفكير + المنطق واللغة'],
+    g:['ألماني','Lektion 4B: وصف الشقة والبيت'], n:['برمجة (نظري)','و8: بروتوكول الاتصال وصفحات الويب والبريد'], p:['برمجة (عملي)','تمارين QUREO — بروتوكولات الاتصال']},
+ {d:18, a:['تاريخ','الحضارة اليونانية + مصر تحت حكم البطالمة + الحضارة الرومانية ومصر تحت حكم الرومان'], b:['إنجليزي','Unit 6: Job Hunting + القصة (فصل 6) + مراجعة'],
+    g:['ألماني','Lektion 4C: الأثاث والأجهزة والألوان'], n:['برمجة (نظري)','و9: قواعد البيانات ونظم المعلومات'], p:['برمجة (عملي)','تمارين QUREO — قواعد البيانات']},
+ {d:19, a:['عربي','آداب صناعة الكتاب + الأدب الأموي + النحو: اسم الفاعل والمفعول + قصة (16)'], b:['رياضيات','الدوال المثلثية + الزوايا المنتسبة + التمثيل البياني + إيجاد قياس زاوية'],
+    g:['ألماني','Lektion 4D: الأرقام حتى المليون وإعلانات الشقق'], n:['برمجة (نظري)','و10: تحليل البيانات (1-3)'], p:['برمجة (عملي)','تمارين QUREO — تحليل البيانات']},
+ {d:20, a:['علوم','العوامل الفيزيائية وتأثيرها في الغلاف الجوي + دور العلم في استدامته'], b:['فلسفة','الحدود المنطقية والمفهوم والماصدق + القضايا + الاستدلال المباشر وغير المباشر'],
+    g:['ألماني','Lektion 4E: فهم مقال صحفي + مراجعة 4'], n:['برمجة (نظري)','و11: المحاكاة + و12: البرمجة + و13: الذكاء الاصطناعي التوليدي'], p:['برمجة (عملي)','تمارين QUREO — المحاكاة والذكاء الاصطناعي']},
 ];
 const SUBJ = {
  'عربي':   {c:'var(--ar)',   i:'i-book'},
@@ -681,8 +722,12 @@ const SUBJ = {
  'علوم':   {c:'var(--sci)',  i:'i-flask'},
  'فلسفة':  {c:'var(--phil)', i:'i-bulb'},
  'تاريخ':  {c:'var(--hist)', i:'i-landmark'},
- 'إنجليزي':{c:'var(--eng)',  i:'i-globe'}
+ 'إنجليزي':{c:'var(--eng)',  i:'i-globe'},
+ 'ألماني':        {c:'var(--ger)',   i:'i-globe'},
+ 'برمجة (نظري)':  {c:'var(--prog)',  i:'i-code'},
+ 'برمجة (عملي)':  {c:'var(--prog2)', i:'i-term'}
 };
+const LIGHT = ['g','n','p'];
 const PARTS = {s:'شرح · ساعة ونص', h:'حل · ساعة'};
 const LENS = [15,25,45,50,60,90];
 const SELS = [{side:'a',part:'s'},{side:'a',part:'h'},{side:'b',part:'s'},{side:'b',part:'h'}];
@@ -707,8 +752,10 @@ const mmss = ms => { ms=Math.max(0,ms); const t=Math.round(ms/1000); return pad(
 const clamp = (v,a,b)=>Math.min(b,Math.max(a,v));
 const dayKey = (d,side,p) => d+side+p;
 const ic = id => '<svg class="ic"><use href="#'+id+'"/></svg>';
-function dayTicks(d){ let n=0; ['a','b'].forEach(s=>['s','h'].forEach(p=>{ if(S.done[dayKey(d,s,p)]) n++; })); return n; }
-function dayDone(d){ return dayTicks(d)===4; }
+function mainTicks(d){ let n=0; ['a','b'].forEach(s=>['s','h'].forEach(p=>{ if(S.done[dayKey(d,s,p)]) n++; })); return n; }
+function lightTicks(d){ return LIGHT.filter(s=>S.done[dayKey(d,s,'x')]).length; }
+function dayTicks(d){ return mainTicks(d) + lightTicks(d); }
+function dayDone(d){ return dayTicks(d)===7; }
 function startDate(){ const [y,m,dd]=S.start.split('-').map(Number); return new Date(y,m-1,dd); }
 function dateOfDay(d){ const s=startDate(); s.setDate(s.getDate()+d-1); return s; }
 function todayIndex(){
@@ -766,10 +813,39 @@ function subjCard(day, side, withChip){
   return wrap;
 }
 
+function lightCard(day, side, withChip){
+  const p = PLAN[day-1]; const item = p[side];
+  if(!item) return null;
+  const name = item[0], topic = item[1];
+  const meta = SUBJ[name] || {c:'var(--brand-ink)', i:'i-book'};
+  const k = dayKey(day, side, 'x'), on = !!S.done[k];
+  const w = el('div','light'+(on?' done':''));
+  w.style.setProperty('--c', meta.c);
+  w.innerHTML =
+    '<span class="licon">'+ic(meta.i)+'</span>'+
+    '<div class="lbody">'+
+      '<div class="lname">'+name+(withChip?'<span class="ltag">مش في المجموع</span>':'')+'</div>'+
+      '<div class="ltopic">'+topic+'</div>'+
+    '</div>'+
+    '<button class="ltick'+(on?' on':'')+'" data-k="'+k+'" aria-pressed="'+on+'" aria-label="خلصت '+name+'">'+ic('i-check')+'</button>';
+  w.querySelector('.ltick').addEventListener('click', ()=>{
+    if(S.done[k]) delete S.done[k]; else S.done[k]=true;
+    save(); renderAll();
+    if(S.done[k]) toast('تمام، اتسجلت');
+  });
+  return w;
+}
+
+function lightsRow(day, withChip){
+  const row = el('div','lights');
+  LIGHT.forEach(side=>{ const c = lightCard(day, side, withChip); if(c) row.appendChild(c); });
+  return row;
+}
+
 function renderHero(){
   const ti = clampDay(todayIndex());
   const ticks = PLAN.reduce((n,p)=>n+dayTicks(p.d),0);
-  const pct = Math.round(ticks/80*100);
+  const pct = Math.round(ticks/140*100);
   setRing($('#heroArc'), pct);
   $('#heroPct').textContent = pct+'%';
   $('#heroDay').textContent = 'اليوم '+ti+' من 20';
@@ -790,8 +866,9 @@ function renderToday(){
   const p = PLAN[ti-1];
   box.appendChild(subjCard(ti,'a'));
   box.appendChild(subjCard(ti,'b'));
+  box.appendChild(lightsRow(ti, true));
   const t = dayTicks(ti);
-  $('#todayHint').textContent = t===0 ? 'لسه ما بدأتش' : t===4 ? 'خلصت يوم '+ti : t+' من 4 خلصوا';
+  $('#todayHint').textContent = t===0 ? 'لسه ما بدأتش' : t===7 ? 'خلصت يوم '+ti : t+' من 7 خلصوا';
   const cur = SELS[S.sel||0];
   const subjSeg = $('#tSubjSeg'); subjSeg.innerHTML='';
   ['a','b'].forEach(side=>{
@@ -828,12 +905,13 @@ function renderDays(){
       '<div class="dnum">'+p.d+'</div>'+
       '<div class="daymeta"><b>'+p.a[0]+' + '+p.b[0]+'</b>'+
         '<span>'+p.a[1]+' · '+p.b[1]+'</span></div>'+
-      '<div class="mini">'+[0,1,2,3].map(i=>'<i class="'+(dayTicks(p.d)>i?'on':'')+'"></i>').join('')+'</div>'+
+      '<div class="mini">'+[0,1,2,3].map(i=>'<i class="'+(mainTicks(p.d)>i?'on':'')+'"></i>').join('')+'</div>'+
       '<span class="chev">'+ic('i-chev')+'</span>';
     const body = el('div','daybody');
     const bin = el('div','dbin');
     bin.appendChild(subjCard(p.d,'a',false));
     bin.appendChild(subjCard(p.d,'b',false));
+    bin.appendChild(lightsRow(p.d, false));
     const noteWrap = el('div','note');
     const ta = el('textarea');
     ta.placeholder = 'ملاحظاتك على اليوم ده (اختياري)';
@@ -885,9 +963,14 @@ function renderSubjProgress(){
   const nudge = anyTick ? '' : '<div class="nudge">'+ic('i-bulb')+'<span>لسه ما بدأتش. أول ما تعلّم على أول جزء، الأرقام هنا هتتحرك.</span></div>';
   $('#subjProgress').innerHTML = nudge + Object.keys(SUBJ).map(name=>{
     let total=0, got=0;
-    PLAN.forEach(p=>['a','b'].forEach(side=>{
-      if(p[side][0]===name){ total+=2; ['s','h'].forEach(pp=>{ if(S.done[dayKey(p.d,side,pp)]) got++; }); }
-    }));
+    PLAN.forEach(p=>{
+      ['a','b'].forEach(side=>{
+        if(p[side] && p[side][0]===name){ total+=2; ['s','h'].forEach(pp=>{ if(S.done[dayKey(p.d,side,pp)]) got++; }); }
+      });
+      LIGHT.forEach(side=>{
+        if(p[side] && p[side][0]===name){ total+=1; if(S.done[dayKey(p.d,side,'x')]) got++; }
+      });
+    });
     const pct = total? Math.round(got/total*100):0;
     return '<div class="subjbar" style="--c:'+SUBJ[name].c+'"><div class="lb"><span>'+name+'</span>'+
       '<span class="num">'+got+'/'+total+' · '+pct+'%</span></div><div class="bar"><i style="width:'+pct+'%"></i></div></div>';
@@ -898,14 +981,16 @@ function renderHeat(){
   const box = document.getElementById('heatMap'); if(!box) return;
   box.innerHTML = PLAN.map(p=>{
     const t = dayTicks(p.d);
-    return '<div class="hc l'+t+'" title="يوم '+p.d+' · '+t+' من 4"><span>'+p.d+'</span></div>';
+    const lv = t===0 ? 0 : Math.max(1, Math.round(t/7*4));
+    return '<div class="hc l'+lv+'" title="يوم '+p.d+' · '+t+' من 7"><span>'+p.d+'</span></div>';
   }).join('');
 }
 
 function renderRevision(){
   const map = {};
-  PLAN.forEach(p=>['a','b'].forEach(s=>{
-    const [n,t]=p[s]; (map[n]=map[n]||[]).push('<b>يوم '+p.d+':</b> '+t);
+  PLAN.forEach(p=>['a','b','g','n','p'].forEach(s=>{
+    if(!p[s]) return;
+    const n=p[s][0], t=p[s][1]; (map[n]=map[n]||[]).push('<b>يوم '+p.d+':</b> '+t);
   }));
   $('#revision').innerHTML = Object.keys(SUBJ).filter(n=>map[n]).map(n=>
     '<details class="rev"><summary><span>'+n+'</span><span class="n">'+map[n].length+'</span></summary>'+
