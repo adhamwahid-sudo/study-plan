@@ -14,8 +14,8 @@
 :root{
   --bg:#050b08; --surface:#0b1512; --surface-2:#101d18; --surface-3:#16261f;
   --ink:#e9f5ef; --muted:#8ea89a; --line:rgba(255,255,255,.075); --line-2:rgba(255,255,255,.15);
-  --brand:#18c37d; --brand-2:#4bb8c9; --ok:#3ad9a0; --warn:#e6b74d; --bad:#ef6b6b;
-  --ar:#ef7ba6; --math:#f2a65a; --sci:#2fd39b; --phil:#a8cf4a; --hist:#c99a63; --eng:#4bb8c9;
+  --brand:#18c37d; --brand-2:#35d98f; --brand-ink:#3ee79e; --ok:#3ad9a0; --warn:#e6b74d; --bad:#ef6b6b;
+  --ar:#ef7ba6; --math:#f2a65a; --sci:#2fd39b; --phil:#a8cf4a; --hist:#c99a63; --eng:#e2795f;
   --r-xl:28px; --r-lg:22px; --r-md:16px; --r-sm:11px;
   --sh-1:0 1px 2px rgba(0,0,0,.32); --sh-2:0 24px 48px -20px rgba(0,0,0,.78);
   --f-display:'Alexandria',system-ui,'Segoe UI',Tahoma,sans-serif;
@@ -26,8 +26,9 @@
 html[data-theme="light"]{
   --bg:#f0f8f3; --surface:#ffffff; --surface-2:#f4faf6; --surface-3:#e9f4ed;
   --ink:#0b1a13; --muted:#546b60; --line:rgba(10,40,26,.09); --line-2:rgba(10,40,26,.17);
-  --brand:#0fa96a; --brand-2:#2a9fae;
-  --ar:#dd5f8c; --math:#d98840; --sci:#12a877; --phil:#84a832; --hist:#a97c46; --eng:#2f97a6;
+  --brand:#0fa96a; --brand-2:#2fb37a; --brand-ink:#0a7a50;
+  --ok:#12a877; --warn:#8a5f14; --bad:#c04a4a;
+  --ar:#dd5f8c; --math:#d98840; --sci:#12a877; --phil:#84a832; --hist:#a97c46; --eng:#c25f45;
   --sh-1:0 1px 2px rgba(10,40,26,.06); --sh-2:0 24px 48px -24px rgba(10,40,26,.22);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -59,11 +60,11 @@ input,textarea,select{font-family:inherit; font-size:inherit; color:inherit}
 svg.ic{width:20px;height:20px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .muted{color:var(--muted)}
 .tiny{font-size:12px}
-.wrap{position:relative; z-index:1; max-width:1180px; margin:0 auto; padding:0 16px}
+.wrap{position:relative; z-index:1; max-width:1180px; margin:0 auto; padding:0 16px; min-height:calc(100dvh - 220px)}
 
 /* ---------- top bar ---------- */
 .topbar{position:sticky; top:0; z-index:60; backdrop-filter:blur(18px) saturate(140%);
-  background:color-mix(in srgb, var(--bg) 78%, transparent); border-bottom:1px solid var(--line)}
+  background:color-mix(in srgb, var(--bg) 90%, transparent); border-bottom:1px solid var(--line); transition:box-shadow .25s ease}
 .topbar .in{max-width:1180px; margin:0 auto; padding:11px 16px; display:flex; align-items:center; gap:12px}
 .brand{display:flex; align-items:center; gap:11px; min-width:0}
 .logo{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;color:#fff;
@@ -109,7 +110,7 @@ svg.ic{width:20px;height:20px;flex:0 0 auto;stroke:currentColor;fill:none;stroke
 .ringtxt b{font-family:var(--f-num); font-size:23px; font-weight:700}
 .ringtxt span{display:block; font-size:9.5px; color:var(--muted); margin-top:2px}
 .daydots{display:grid; grid-template-columns:repeat(20,1fr); gap:4px; margin-top:16px}
-.daydots i{height:7px; border-radius:99px; background:color-mix(in srgb, var(--ink) 11%, transparent); display:block}
+.daydots i{height:7px; border-radius:99px; background:color-mix(in srgb, var(--ink) 14%, transparent); display:block}
 .daydots i.on{background:var(--ok)}
 .daydots i.now{background:var(--brand); box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 25%,transparent)}
 
@@ -154,7 +155,7 @@ svg.ic{width:20px;height:20px;flex:0 0 auto;stroke:currentColor;fill:none;stroke
   box-shadow:0 0 0 4px color-mix(in srgb, var(--brand) 12%, transparent)}
 .day.finished{border-color:color-mix(in srgb, var(--ok) 40%, transparent)}
 .dayhead{display:flex; align-items:center; gap:12px; padding:13px 15px; width:100%; text-align:start}
-.dnum{width:42px;height:42px;flex:0 0 42px;border-radius:14px;display:grid;place-items:center;
+.dnum{width:40px;height:40px;flex:0 0 40px;border-radius:13px;display:grid;place-items:center;
   font-family:var(--f-num); font-weight:700; font-size:15px; background:var(--surface-2);
   border:1px solid var(--line); color:var(--muted)}
 .day.now .dnum{background:var(--grad); border-color:transparent; color:#fff;
@@ -163,16 +164,24 @@ svg.ic{width:20px;height:20px;flex:0 0 auto;stroke:currentColor;fill:none;stroke
   border-color:color-mix(in srgb, var(--ok) 35%, transparent); color:var(--ok)}
 .daymeta{flex:1; min-width:0}
 .daymeta b{display:block; font-family:var(--f-display); font-size:13.5px; font-weight:600}
-.daymeta span{display:block; font-size:11.5px; color:var(--muted); white-space:nowrap; overflow:hidden;
-  text-overflow:ellipsis; margin-top:1px}
+.daymeta span{display:block; font-size:11.5px; color:var(--muted); margin-top:2px; line-height:1.6;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+@media(max-width:699px){
+  .daymeta span{white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  .dayhead .mini{display:none}
+  .dayhead{padding:12px 13px; gap:10px}
+}
 .mini{display:flex; gap:4px; flex:0 0 auto}
 .mini i{width:15px;height:5px;border-radius:99px;background:color-mix(in srgb, var(--ink) 12%, transparent)}
 .mini i.on{background:var(--ok)}
 .chev{color:var(--muted); transition:.2s; display:grid; place-items:center}
 .day.open .chev{transform:rotate(180deg)}
-.daybody{display:none; padding:0 15px 15px}
-.day.open .daybody{display:block}
+.daybody{display:grid; grid-template-rows:0fr; opacity:0; padding:0 15px;
+  transition:grid-template-rows .32s cubic-bezier(.2,.8,.2,1), opacity .22s ease}
+.day.open .daybody{grid-template-rows:1fr; opacity:1}
+.daybody > .dbin{overflow:hidden; min-height:0; padding-bottom:15px}
 .daybody .subj{margin-top:10px}
+.daybody .subj:first-child{margin-top:0}
 .note{margin-top:10px}
 .note textarea{width:100%; min-height:56px; resize:vertical; border-radius:var(--r-md); border:1px solid var(--line);
   background:var(--surface-2); padding:10px 12px; font-size:12.5px; line-height:1.7}
@@ -187,7 +196,7 @@ svg.ic{width:20px;height:20px;flex:0 0 auto;stroke:currentColor;fill:none;stroke
 .tring .tt{position:relative; text-align:center}
 .tring .tm{font-family:var(--f-num); font-size:44px; font-weight:700; line-height:1; letter-spacing:.5px}
 .tring .tl{font-size:11.5px; color:var(--muted); margin-top:6px}
-.tring .ts{font-size:11.5px; font-weight:600; margin-top:4px; color:var(--brand)}
+.tring .ts{font-size:11.5px; font-weight:600; margin-top:4px; color:var(--brand-ink)}
 .tctrl{display:grid; gap:14px; min-width:0}
 .field{display:grid; gap:6px}
 .field > label{font-size:11.5px; color:var(--muted); font-weight:500}
@@ -210,9 +219,10 @@ svg.ic{width:20px;height:20px;flex:0 0 auto;stroke:currentColor;fill:none;stroke
 .formula{border-radius:var(--r-md); padding:12px 14px; font-size:12px; line-height:1.85;
   background:color-mix(in srgb, var(--brand-2) 10%, transparent);
   border:1px dashed color-mix(in srgb, var(--brand-2) 40%, transparent)}
-.formula b{color:var(--brand-2); font-weight:700}
+.formula b{color:var(--brand-ink); font-weight:700}
 .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:9px}
 .stat{background:var(--surface-2); border:1px solid var(--line); border-radius:var(--r-md); padding:11px 8px; text-align:center}
+.stat .ic{width:15px; height:15px; color:var(--muted); display:block; margin:0 auto 4px}
 .stat b{display:block; font-family:var(--f-num); font-size:20px; font-weight:700}
 .stat span{font-size:10.5px; color:var(--muted)}
 
@@ -220,11 +230,15 @@ svg.ic{width:20px;height:20px;flex:0 0 auto;stroke:currentColor;fill:none;stroke
 .aids{display:grid; gap:12px; grid-template-columns:1fr}
 .aid{padding:16px}
 .aid h3{font-size:13.5px; font-weight:700; display:flex; align-items:center; gap:8px; margin-bottom:8px}
-.aid h3 svg{width:17px;height:17px; color:var(--brand)}
+.aid h3 svg{width:17px;height:17px; color:var(--brand-ink)}
 .aid p,.aid li{font-size:12.5px; color:var(--muted); margin:0}
 .aid ul{margin:7px 0 0; padding-inline-start:18px}
-.planline{display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:12.5px;
-  padding:7px 0; border-bottom:1px dashed var(--line)}
+.planline{display:flex; align-items:center; gap:10px; font-size:12.5px;
+  padding:8px 0; border-bottom:1px dashed var(--line)}
+.planline .pd{width:8px; height:8px; border-radius:99px; flex:0 0 8px; background:var(--brand-ink);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--brand) 16%, transparent)}
+.planline.brk .pd{background:var(--muted); box-shadow:none}
+.planline .pl{flex:1; min-width:0}
 .planline:last-child{border:0}
 .planline b{font-family:var(--f-num); font-weight:600; font-size:12.5px}
 .subjbar{margin-top:10px}
@@ -254,7 +268,7 @@ input[type="date"]{background:var(--surface-2); border:1px solid var(--line); bo
 
 /* ---------- views + nav ---------- */
 .topbar .in{height:64px; padding:0 16px}
-.nav{position:sticky; top:65px; z-index:55; background:color-mix(in srgb, var(--bg) 82%, transparent);
+.nav{position:sticky; top:65px; z-index:55; background:color-mix(in srgb, var(--bg) 90%, transparent);
   backdrop-filter:blur(18px) saturate(140%); border-bottom:1px solid var(--line)}
 .nav .in{max-width:1180px; margin:0 auto; padding:8px 16px; display:flex; gap:6px; overflow-x:auto; scrollbar-width:none}
 .nav .in::-webkit-scrollbar{display:none}
@@ -262,7 +276,7 @@ input[type="date"]{background:var(--surface-2); border:1px solid var(--line); bo
   font-weight:600; color:var(--muted); border:1px solid transparent; transition:.18s; white-space:nowrap; position:relative}
 .navbtn .ic{width:18px;height:18px}
 .navbtn:hover{color:var(--ink); background:var(--surface-2)}
-.navbtn.on{color:var(--brand); background:color-mix(in srgb, var(--brand) 14%, transparent);
+.navbtn.on{color:var(--brand-ink); background:color-mix(in srgb, var(--brand) 14%, transparent);
   border-color:color-mix(in srgb, var(--brand) 30%, transparent)}
 .navbtn .dot{position:absolute; top:7px; inset-inline-end:9px; width:7px; height:7px; border-radius:99px;
   background:var(--ok); display:none}
@@ -277,16 +291,24 @@ input[type="date"]{background:var(--surface-2); border:1px solid var(--line); bo
   border:1px solid var(--line); background:var(--surface); text-align:start; transition:.2s; box-shadow:var(--sh-1)}
 .qcard:hover{border-color:color-mix(in srgb, var(--brand) 45%, transparent)}
 .qcard .qi{width:42px; height:42px; border-radius:14px; display:grid; place-items:center; flex:0 0 42px;
-  background:color-mix(in srgb, var(--brand) 15%, transparent); color:var(--brand)}
+  background:color-mix(in srgb, var(--brand) 15%, transparent); color:var(--brand-ink)}
 .qcard .qi svg{width:20px;height:20px}
 .qcard b{display:block; font-family:var(--f-display); font-size:13.5px}
 .qcard span{font-size:11.5px; color:var(--muted)}
+.qcard .qarw{margin-inline-start:auto; color:var(--muted); transform:rotate(90deg); transition:.2s}
+.qcard:hover .qarw{color:var(--brand-ink); transform:rotate(90deg) translateY(-2px)}
 .view .sect:first-child{margin-top:18px}
 @media(min-width:640px){ .quick{grid-template-columns:1fr 1fr} }
 @media(min-width:900px){ .pv{grid-template-columns:1fr 1fr} .pv .wide{grid-column:1 / -1}
   #revision{column-count:2; column-gap:28px} details.rev{break-inside:avoid} }
 @media(max-width:699px){
+  .tring{width:min(56vw,182px); height:min(56vw,182px)}
+  .tring .tm{font-size:40px}
+  .tctrl{gap:11px}
+  .seg button{padding:8px 6px}
+  .card.timer{padding:14px}
   body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(94px + env(safe-area-inset-bottom))}
   .nav{position:fixed; inset-inline:0; bottom:0; top:auto; z-index:80; border-top:1px solid var(--line);
     border-bottom:0; padding-bottom:env(safe-area-inset-bottom); box-shadow:0 -12px 30px -20px rgba(0,0,0,.8)}
   .nav .in{padding:7px 8px; gap:2px}
@@ -294,6 +316,55 @@ input[type="date"]{background:var(--surface-2); border:1px solid var(--line); bo
   .navbtn .ic{width:22px;height:22px}
   .navbtn .dot{top:5px; inset-inline-end:calc(50% - 18px)}
   .topbar .in{height:auto; padding:11px 16px}
+}
+
+
+/* ---------- polish ---------- */
+.topbar{position:sticky}
+.topbar.scrolled{box-shadow:0 16px 34px -28px rgba(0,0,0,.95)}
+html[data-theme="light"] .topbar.scrolled{box-shadow:0 16px 34px -30px rgba(10,40,26,.5)}
+.topline{height:2px; background:var(--line); overflow:hidden}
+.topline i{display:block; height:100%; width:0; border-radius:0 99px 99px 0;
+  background:var(--grad); transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.card{box-shadow:var(--sh-1), inset 0 1px 0 rgba(255,255,255,.04)}
+html[data-theme="light"] .card{box-shadow:var(--sh-1), inset 0 1px 0 rgba(255,255,255,.9)}
+.sect h2, .hero .bigday{text-wrap:balance}
+.sect .pill{font-family:var(--f-num); font-size:11px; color:var(--muted); background:var(--surface-2);
+  border:1px solid var(--line); border-radius:99px; padding:2px 9px; white-space:nowrap}
+.hero{background-image:radial-gradient(120% 130% at 100% 0%, color-mix(in srgb, var(--brand) 9%, transparent), transparent 58%)}
+.hero::after{content:''; position:absolute; inset-inline-start:-30px; bottom:-90px; width:230px; height:230px;
+  border-radius:50%; background:radial-gradient(circle, color-mix(in srgb, var(--brand-2) 20%, transparent), transparent 68%);
+  filter:blur(26px); pointer-events:none}
+.subj, .qcard, .day{transition:transform .22s ease, border-color .22s ease, box-shadow .22s ease}
+.subj:hover{transform:translateY(-2px); box-shadow:0 16px 32px -24px rgba(0,0,0,.75)}
+html[data-theme="light"] .subj:hover{box-shadow:0 16px 32px -24px rgba(10,40,26,.4)}
+.day:hover{transform:translateY(-1px)}
+.qcard:hover{transform:translateY(-2px); box-shadow:0 18px 36px -26px rgba(0,0,0,.8)}
+html[data-theme="light"] .qcard:hover{box-shadow:0 18px 36px -26px rgba(10,40,26,.4)}
+.part.done .box{animation:pop .3s ease}
+@keyframes pop{0%{transform:scale(.55)}55%{transform:scale(1.16)}100%{transform:scale(1)}}
+.empty{display:grid; justify-items:center; gap:7px; padding:36px 16px; text-align:center;
+  border:1px dashed var(--line-2); border-radius:var(--r-lg); color:var(--muted); background:color-mix(in srgb, var(--surface) 60%, transparent)}
+.empty svg{width:26px; height:26px; color:var(--brand-ink)}
+.empty b{font-family:var(--f-display); font-size:13.5px; color:var(--ink)}
+.empty span{font-size:12px}
+.heat{display:grid; grid-template-columns:repeat(5,1fr); gap:8px}
+.hc{position:relative; aspect-ratio:1/1; border-radius:12px; display:grid; place-items:center;
+  font-family:var(--f-num); font-size:13px; color:var(--muted); border:1px solid color-mix(in srgb, var(--line) 55%, transparent);
+  background:var(--surface-2); transition:transform .2s ease, background .2s ease}
+.hc:hover{transform:translateY(-2px)}
+.hc.l1{background:color-mix(in srgb, var(--brand) 22%, transparent); color:var(--ink); border-color:transparent}
+.hc.l2{background:color-mix(in srgb, var(--brand) 38%, transparent); color:var(--ink); border-color:transparent}
+.hc.l3{background:color-mix(in srgb, var(--brand) 62%, transparent); color:#04241a; border-color:transparent}
+.hc.l4{background:var(--grad); color:#04241a; font-weight:700; border-color:transparent}
+@media(min-width:900px){ .heat{grid-template-columns:repeat(20,1fr); gap:7px} .hc{font-size:11px; border-radius:10px} }
+.nudge{display:flex; align-items:center; gap:9px; font-size:12px; color:var(--muted); padding:10px 12px;
+  border-radius:var(--r-md); border:1px dashed color-mix(in srgb, var(--brand) 35%, transparent);
+  background:color-mix(in srgb, var(--brand) 8%, transparent); margin-bottom:12px}
+.nudge svg{width:16px; height:16px; color:var(--brand-ink); flex:0 0 16px}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important;
+    transition-duration:.001ms !important; scroll-behavior:auto !important}
 }
 
 /* ---------- focus overlay ---------- */
@@ -305,10 +376,24 @@ input[type="date"]{background:var(--surface-2); border:1px solid var(--line); bo
 .focus .ft{font-family:var(--f-num); font-size:clamp(64px,22vw,124px); font-weight:700; line-height:1;
   letter-spacing:2px; margin:6px 0}
 .focus .fs{font-size:14px; opacity:.75}
-.focus .fb{display:flex; gap:10px; justify-content:center; margin-top:24px; flex-wrap:wrap}
-.focus .btn{border-color:rgba(255,255,255,.18); background:rgba(255,255,255,.08); color:#fff}
+.focus .fb{display:flex; gap:12px; justify-content:center; margin-top:22px; flex-wrap:wrap}
+.focus .btn{border-color:rgba(255,255,255,.18); background:rgba(255,255,255,.08); color:#fff;
+  padding:14px 26px; font-size:15px; border-radius:16px}
+.focus .btn.primary{background:var(--grad); border-color:transparent; color:#04241a; font-weight:700;
+  box-shadow:0 20px 44px -22px color-mix(in srgb, var(--brand) 90%, transparent)}
+.focus .fhint{font-size:12px; opacity:.5; margin-top:16px; letter-spacing:.2px}
+.focus .fring{position:absolute; top:0; left:50%; transform:translateX(-50%); pointer-events:none;
+  width:min(96vw,700px); height:min(58vh,460px);
+  background:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--brand) 13%, transparent), transparent 68%)}
 .focus .close{position:absolute; top:calc(14px + env(safe-area-inset-top)); inset-inline-end:16px;
   background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.16); color:#fff}
+html[data-theme="light"] .focus{background:radial-gradient(760px 540px at 50% 16%, color-mix(in srgb, var(--brand) 20%, #ffffff), #f1fbf5 72%)}
+html[data-theme="light"] .focus .fc{color:var(--ink)}
+html[data-theme="light"] .focus .btn{border-color:rgba(10,40,26,.14); background:rgba(255,255,255,.82); color:var(--ink)}
+html[data-theme="light"] .focus .btn.primary{background:var(--grad); border-color:transparent; color:#fff}
+html[data-theme="light"] .focus .fring{
+  background:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--brand) 10%, transparent), transparent 68%)}
+html[data-theme="light"] .focus .close{background:rgba(255,255,255,.85); border-color:rgba(10,40,26,.14); color:var(--ink)}
 
 /* ---------- toast + footer ---------- */
 .toast{position:fixed; bottom:24px; inset-inline:0; margin:auto; width:max-content; max-width:90vw; z-index:120;
@@ -348,7 +433,7 @@ footer{margin:30px 0 8px; text-align:center; font-size:11.5px; color:var(--muted
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#18c37d"/><stop offset="1" stop-color="#4bb8c9"/>
+      <stop offset="0" stop-color="#18c37d"/><stop offset="1" stop-color="#35d98f"/>
     </linearGradient>
   </defs>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
@@ -390,6 +475,7 @@ footer{margin:30px 0 8px; text-align:center; font-size:11.5px; color:var(--muted
     <div class="spacer"></div>
     <button class="iconbtn" id="themeBtn" aria-label="تبديل الوضع"><svg class="ic" id="themeIcon"><use href="#i-sun"/></svg></button>
   </div>
+  <div class="topline" aria-hidden="true"><i id="topFill"></i></div>
 </div>
 
 <nav class="nav" id="nav" aria-label="أقسام الموقع">
@@ -432,9 +518,9 @@ footer{margin:30px 0 8px; text-align:center; font-size:11.5px; color:var(--muted
     <div class="card aid" style="margin-top:14px">
       <h3><svg class="ic"><use href="#i-fire"/></svg> أرقام النهاردة</h3>
       <div class="stats" style="margin-top:10px">
-        <div class="stat"><b id="oCycles">0</b><span>دورات النهاردة</span></div>
-        <div class="stat"><b id="oMins">0</b><span>دقيقة تركيز</span></div>
-        <div class="stat"><b id="oBreaks">0</b><span>دقيقة بريك</span></div>
+        <div class="stat"><svg class="ic"><use href="#i-reset"/></svg><b id="oCycles">0</b><span>دورات النهاردة</span></div>
+        <div class="stat"><svg class="ic"><use href="#i-clock"/></svg><b id="oMins">0</b><span>دقيقة تركيز</span></div>
+        <div class="stat"><svg class="ic"><use href="#i-moon"/></svg><b id="oBreaks">0</b><span>دقيقة بريك</span></div>
       </div>
     </div>
 
@@ -442,16 +528,18 @@ footer{margin:30px 0 8px; text-align:center; font-size:11.5px; color:var(--muted
       <button class="qcard" data-go="timer">
         <span class="qi"><svg class="ic"><use href="#i-play"/></svg></span>
         <span><b>ابدأ جلسة مذاكرة</b><span>تايمر بالبريك المحسوب لوحده</span></span>
+        <svg class="ic qarw"><use href="#i-chev"/></svg>
       </button>
       <button class="qcard" data-go="plan">
         <span class="qi"><svg class="ic"><use href="#i-list"/></svg></span>
         <span><b>الخطة كلها</b><span>20 يوم · علّم على اللي خلصته</span></span>
+        <svg class="ic qarw"><use href="#i-chev"/></svg>
       </button>
     </div>
   </section>
 
   <section class="view" id="v-plan">
-    <div class="sect"><h2>الخطة كلها</h2><span class="hint">دوس على اليوم تفتحه</span><span class="ln"></span></div>
+    <div class="sect"><h2>الخطة كلها</h2><span class="hint">دوس على اليوم تفتحه</span><span class="pill" id="planHint">0 / 20 يوم</span><span class="ln"></span></div>
     <div class="filters" id="filters">
       <button class="fbtn on" data-f="all">الكل</button>
       <button class="fbtn" data-f="left">اللي فاضل</button>
@@ -487,9 +575,9 @@ footer{margin:30px 0 8px; text-align:center; font-size:11.5px; color:var(--muted
           <button class="btn ghost" id="tFocus"><svg class="ic"><use href="#i-expand"/></svg>شاشة كبيرة</button>
         </div>
         <div class="stats">
-          <div class="stat"><b id="stCycles">0</b><span>دورات النهاردة</span></div>
-          <div class="stat"><b id="stMins">0</b><span>دقيقة تركيز</span></div>
-          <div class="stat"><b id="stBreaks">0</b><span>دقيقة بريك</span></div>
+          <div class="stat"><svg class="ic"><use href="#i-reset"/></svg><b id="stCycles">0</b><span>دورات النهاردة</span></div>
+          <div class="stat"><svg class="ic"><use href="#i-clock"/></svg><b id="stMins">0</b><span>دقيقة تركيز</span></div>
+          <div class="stat"><svg class="ic"><use href="#i-moon"/></svg><b id="stBreaks">0</b><span>دقيقة بريك</span></div>
         </div>
       </div>
     </section>
@@ -504,6 +592,11 @@ footer{margin:30px 0 8px; text-align:center; font-size:11.5px; color:var(--muted
   <section class="view" id="v-progress">
     <div class="sect"><h2>تقدمك</h2><span class="hint">محفوظ على الجهاز ده لوحده</span><span class="ln"></span></div>
     <div class="pv">
+      <div class="card aid wide">
+        <h3><svg class="ic"><use href="#i-cal"/></svg> خريطة الـ20 يوم</h3>
+        <p class="tiny" style="margin-bottom:10px">كل مربع يوم، وكل ما لونه يغمق كل ما خلصت أجزاء أكتر من اليوم ده.</p>
+        <div class="heat" id="heatMap"></div>
+      </div>
       <div class="card aid">
         <h3><svg class="ic"><use href="#i-chart"/></svg> تقدمك في كل مادة</h3>
         <div id="subjProgress"></div>
@@ -542,13 +635,15 @@ footer{margin:30px 0 8px; text-align:center; font-size:11.5px; color:var(--muted
 </div>
 
 <div class="focus" id="focusOverlay">
+  <div class="fring" aria-hidden="true"></div>
   <button class="iconbtn close" id="focusClose" aria-label="قفل"><svg class="ic"><use href="#i-close"/></svg></button>
   <div class="fc">
     <div class="fl" id="fLabel">وقت المذاكرة</div>
     <div class="ft" id="fTime">50:00</div>
     <div class="fs" id="fSubj"></div>
+    <div class="fhint">مسافة = إيقاف/تشغيل · F = خروج</div>
     <div class="fb">
-      <button class="btn" id="fToggle">إيقاف مؤقت</button>
+      <button class="btn primary" id="fToggle">إيقاف مؤقت</button>
       <button class="btn" id="fSkip">تخطي</button>
     </div>
   </div>
@@ -686,6 +781,7 @@ function renderHero(){
   for(let i=clampDay(t); i>=1; i--){ if(dayDone(i)) streak++; else break; }
   $('#pillStreak').textContent = streak + ' يوم ورا بعض';
   $('#dayDots').innerHTML = PLAN.map(p=>'<i class="'+(dayDone(p.d)?'on':'')+(p.d===ti?' now':'')+'"></i>').join('');
+  const tf = document.getElementById('topFill'); if(tf) tf.style.width = pct+'%';
 }
 
 function renderToday(){
@@ -713,16 +809,21 @@ function renderToday(){
   });
 }
 
+const OPEN = new Set();
 function renderDays(){
   const ti = clampDay(todayIndex());
+  if(!renderDays._init){ OPEN.add(ti); renderDays._init = true; }
   const box = $('#days'); box.innerHTML='';
   PLAN.forEach(p=>{
     const done = dayDone(p.d);
     if(S.filter==='left' && done) return;
     if(S.filter==='done' && !done) return;
     if(S.filter==='now' && p.d!==ti) return;
-    const card = el('div','day'+(p.d===ti?' now':'')+(done?' finished':'')+(p.d===ti?' open':''));
+    const open = OPEN.has(p.d);
+    const card = el('div','day'+(p.d===ti?' now':'')+(done?' finished':'')+(open?' open':''));
     const head = el('button','dayhead');
+    head.setAttribute('aria-expanded', open ? 'true' : 'false');
+    head.setAttribute('aria-label','يوم '+p.d+' · '+p.a[0]+' + '+p.b[0]);
     head.innerHTML =
       '<div class="dnum">'+p.d+'</div>'+
       '<div class="daymeta"><b>'+p.a[0]+' + '+p.b[0]+'</b>'+
@@ -730,20 +831,31 @@ function renderDays(){
       '<div class="mini">'+[0,1,2,3].map(i=>'<i class="'+(dayTicks(p.d)>i?'on':'')+'"></i>').join('')+'</div>'+
       '<span class="chev">'+ic('i-chev')+'</span>';
     const body = el('div','daybody');
-    body.appendChild(subjCard(p.d,'a',false));
-    body.appendChild(subjCard(p.d,'b',false));
+    const bin = el('div','dbin');
+    bin.appendChild(subjCard(p.d,'a',false));
+    bin.appendChild(subjCard(p.d,'b',false));
     const noteWrap = el('div','note');
     const ta = el('textarea');
     ta.placeholder = 'ملاحظاتك على اليوم ده (اختياري)';
     ta.value = S.notes[p.d] || '';
     ta.addEventListener('input', ()=>{ S.notes[p.d]=ta.value; save(); });
     noteWrap.appendChild(ta);
-    body.appendChild(noteWrap);
-    head.addEventListener('click',()=>card.classList.toggle('open'));
+    bin.appendChild(noteWrap);
+    body.appendChild(bin);
+    head.addEventListener('click',()=>{
+      const isOpen = !card.classList.contains('open');
+      card.classList.toggle('open', isOpen);
+      head.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if(isOpen) OPEN.add(p.d); else OPEN.delete(p.d);
+    });
     card.appendChild(head); card.appendChild(body);
     box.appendChild(card);
   });
-  if(!box.children.length) box.appendChild(el('p','muted tiny','مفيش أيام في الفلتر ده.'));
+  if(!box.children.length){
+    box.appendChild(el('div','empty', ic('i-check')+'<b>مفيش أيام في الفلتر ده</b><span>جرّب فلتر تاني، أو اختار "الكل"</span>'));
+  }
+  const ph = document.getElementById('planHint');
+  if(ph) ph.textContent = PLAN.filter(p=>dayDone(p.d)).length + ' / 20 يوم';
 }
 
 const breakFor = m => clamp(Math.round(m*0.2),3,20);
@@ -761,12 +873,17 @@ function renderPlanToday(){
     rows.push(['حل '+s[0], 60, t]); t = new Date(t.getTime()+60*60000);
     if(i===0){ rows.push(['بريك طويل', 20, t]); t = new Date(t.getTime()+20*60000); }
   });
-  $('#planToday').innerHTML = rows.map(r=>
-    '<div class="planline"><span>'+r[0]+'</span><b>'+fmtTime(r[2])+' <span class="muted tiny">· '+r[1]+'د</span></b></div>').join('');
+  $('#planToday').innerHTML = rows.map(r=>{
+    const brk = r[0].indexOf('بريك') === 0;
+    return '<div class="planline'+(brk?' brk':'')+'"><span class="pd"></span><span class="pl">'+r[0]+'</span>'+
+      '<b>'+fmtTime(r[2])+' <span class="muted tiny">· '+r[1]+'د</span></b></div>';
+  }).join('');
 }
 
 function renderSubjProgress(){
-  $('#subjProgress').innerHTML = Object.keys(SUBJ).map(name=>{
+  const anyTick = Object.keys(S.done).length > 0;
+  const nudge = anyTick ? '' : '<div class="nudge">'+ic('i-bulb')+'<span>لسه ما بدأتش. أول ما تعلّم على أول جزء، الأرقام هنا هتتحرك.</span></div>';
+  $('#subjProgress').innerHTML = nudge + Object.keys(SUBJ).map(name=>{
     let total=0, got=0;
     PLAN.forEach(p=>['a','b'].forEach(side=>{
       if(p[side][0]===name){ total+=2; ['s','h'].forEach(pp=>{ if(S.done[dayKey(p.d,side,pp)]) got++; }); }
@@ -774,6 +891,14 @@ function renderSubjProgress(){
     const pct = total? Math.round(got/total*100):0;
     return '<div class="subjbar" style="--c:'+SUBJ[name].c+'"><div class="lb"><span>'+name+'</span>'+
       '<span class="num">'+got+'/'+total+' · '+pct+'%</span></div><div class="bar"><i style="width:'+pct+'%"></i></div></div>';
+  }).join('');
+}
+
+function renderHeat(){
+  const box = document.getElementById('heatMap'); if(!box) return;
+  box.innerHTML = PLAN.map(p=>{
+    const t = dayTicks(p.d);
+    return '<div class="hc l'+t+'" title="يوم '+p.d+' · '+t+' من 4"><span>'+p.d+'</span></div>';
   }).join('');
 }
 
@@ -794,7 +919,14 @@ if(S.timer && S.timer.mode){
   T.brkMs = S.timer.brkMs || breakFor(T.studyMin)*60000;
   T.running = !!S.timer.running; T.endsAt = S.timer.endsAt || 0;
   T.remain = T.running ? Math.max(0, T.endsAt - Date.now()) : (S.timer.remain || 0);
-  if(T.running && T.remain<=0){ T.running=false; T.remain=0; }
+  if(T.running && T.remain<=0){
+    /* الجلسة خلصت والتاب كان مقفول: نسجلها ونبدأ البريك */
+    T.running = false;
+    creditStudy(T.studyMin);
+    const _b = nextBreak();
+    T.mode='break'; T.brkMs=_b*60000; T.remain=T.brkMs; T.endsAt=Date.now()+T.brkMs; T.running=true;
+    saveTimer();
+  }
 }
 function saveTimer(){ S.timer = {mode:T.mode, running:T.running, endsAt:T.endsAt, remain:T.remain, studyMin:T.studyMin, brkMs:T.brkMs}; save(); }
 function duration(){ return T.mode==='study' ? T.studyMin*60000 : T.brkMs; }
@@ -862,15 +994,21 @@ function updateTimerUI(){
   const left = T.running ? Math.max(0,T.remain) : (T.remain||0);
   const pct = d>0 ? Math.min(100, Math.max(0, (1-left/d)*100)) : 0;
   setRing($('#timerArc'), pct);
-  $('#timerArc').style.stroke = T.mode==='study' ? 'url(#g1)' : 'var(--ok)';
-  $('#tTime').textContent = mmss(left);
-  $('#tLabel').textContent = T.mode==='study' ? 'وقت المذاكرة' : 'وقت البريك';
-  $('#tState').textContent = T.mode==='study' ? (T.running?'شغال':'متوقف') : (T.running?'بريك':'بريك متوقف');
-  $('#tState').style.color = T.mode==='study' ? 'var(--brand)' : 'var(--ok)';
-  $('#tStart').innerHTML = ic(T.running?'i-pause':'i-play') + (T.running ? 'إيقاف مؤقت' : (left < d ? 'كمّل' : (T.mode==='study'?'ابدأ المذاكرة':'ابدأ البريك')));
-  $('#fTime').textContent = mmss(left);
-  $('#fLabel').textContent = T.mode==='study' ? 'وقت المذاكرة' : 'وقت البريك';
-  $('#fToggle').textContent = T.running ? 'إيقاف مؤقت' : 'كمّل';
+  const C = updateTimerUI._c || (updateTimerUI._c = {});
+  const stroke = T.mode==='study' ? 'url(#g1)' : 'var(--ok)';
+  if(C.stroke !== stroke){ $('#timerArc').style.stroke = stroke; C.stroke = stroke; }
+  const tt = mmss(left);
+  if(C.tt !== tt){ $('#tTime').textContent = tt; $('#fTime').textContent = tt; C.tt = tt; }
+  const lab = T.mode==='study' ? 'وقت المذاكرة' : 'وقت البريك';
+  if(C.lab !== lab){ $('#tLabel').textContent = lab; $('#fLabel').textContent = lab; C.lab = lab; }
+  $('#tState').textContent = T.mode==='study'
+    ? (T.running ? 'شغال' : (left >= d - 600 ? 'جاهز' : 'متوقف'))
+    : (T.running ? 'بريك' : 'بريك متوقف');
+  $('#tState').style.color = T.mode==='study' ? 'var(--brand-ink)' : 'var(--ok)';
+  const btnTxt = T.running ? 'إيقاف مؤقت' : (left < d ? 'كمّل' : (T.mode==='study'?'ابدأ المذاكرة':'ابدأ البريك'));
+  if(C.btn !== btnTxt){ $('#tStart').innerHTML = ic(T.running?'i-pause':'i-play') + btnTxt; C.btn = btnTxt; }
+  const tog = T.running ? 'إيقاف مؤقت' : 'كمّل';
+  if(C.tog !== tog){ $('#fToggle').textContent = tog; C.tog = tog; }
   const p = PLAN[clampDay(todayIndex())-1]; const sel = SELS[S.sel||0];
   $('#fSubj').textContent = p[sel.side][0] + ' · ' + (sel.part==='s'?'شرح':'حل') + ' · ' + p[sel.side][1];
   document.title = T.running ? (mmss(left)+' · '+(T.mode==='study'?'مذاكرة':'بريك')) : 'خطة المذاكرة · 20 يوم';
@@ -904,7 +1042,7 @@ function renderStats(){
 
 function renderAll(){
   renderHero(); renderToday(); renderDays(); renderPlanToday();
-  renderSubjProgress(); renderRevision(); renderFormula(); renderStats(); updateTimerUI();
+  renderSubjProgress(); renderHeat(); renderRevision(); renderFormula(); renderStats(); updateTimerUI();
 }
 
 /* ---------- أحداث ---------- */
@@ -1000,6 +1138,10 @@ document.querySelectorAll('[data-go]').forEach(b=>{
 });
 window.addEventListener('hashchange', ()=>go((location.hash||'').replace('#/',''), false));
 window.addEventListener('popstate', ()=>go((location.hash||'').replace('#/',''), false));
+window.addEventListener('scroll', ()=>{
+  const tb = document.querySelector('.topbar');
+  if(tb) tb.classList.toggle('scrolled', window.scrollY > 6);
+}, {passive:true});
 
 /* ---------- تشغيل ---------- */
 applyTheme();
